@@ -1,0 +1,32 @@
+{
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "Requests"
+      },
+      "ranges": [
+        {
+          "events": [
+            {
+              "introduced": "2.3.0"
+            },
+            {
+              "fixed": "2.31.0"
+            }
+          ],
+          "type": "ECOSYSTEM"
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    "CVE-2023-32681"
+  ],
+  "database_specific": {
+    "fixture_note": "SYNTHETIC record created for ProvenanceGuard tests. Not a real advisory."
+  },
+  "id": "PGDUP-0001",
+  "modified": "2026-01-01T00:00:00Z",
+  "summary": "Synthetic duplicate record for CVE-2023-32681 from a second database (exercises alias de-duplication)"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Harshith2412/ProvenanceGuard/schemas/inventory.schema.json",
+  "title": "ProvenanceGuard deployment inventory v1",
+  "type": "object",
+  "required": ["schema", "deployments"],
+  "properties": {
+    "schema": {"const": "provenanceguard.inventory/v1"},
+    "deployments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "application", "environment", "service", "image"],
+        "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "application": {"type": "string", "minLength": 1},
+          "environment": {"type": "string", "minLength": 1},
+          "service": {"type": "string", "minLength": 1},
+          "image": {"type": "string", "description": "Image reference. Only name@sha256:<64 hex> binds an immutable digest; tags yield UNKNOWN exposure."},
+          "last_seen": {"type": "string", "format": "date-time", "description": "When the deployment was last observed running. Defaults to import time."}
+        }
+      }
+    }
+  }
+}

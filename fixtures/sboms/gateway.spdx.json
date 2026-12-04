@@ -1,0 +1,82 @@
+{
+ "spdxVersion": "SPDX-2.3",
+ "dataLicense": "CC0-1.0",
+ "SPDXID": "SPDXRef-DOCUMENT",
+ "name": "gateway",
+ "documentNamespace": "https://provenanceguard.example/spdx/a11638c39d09b9fb-2026-11-01T00:00:00Z",
+ "creationInfo": {
+  "created": "2026-11-01T00:00:00Z",
+  "creators": [
+   "Tool: provenanceguard-fixturegen-1.0 (SIMULATED)"
+  ]
+ },
+ "packages": [
+  {
+   "SPDXID": "SPDXRef-Image",
+   "name": "gateway",
+   "versionInfo": "sha256:a11638c39d09b9fb4d1a7e61d9105ecc3d50552a6e84fce6be088e08c8ad9b4b",
+   "downloadLocation": "NOASSERTION"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-0",
+   "name": "net",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:golang/golang.org/x/net@v0.10.0"
+    }
+   ],
+   "versionInfo": "v0.10.0"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-1",
+   "name": "cobra",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:golang/github.com/spf13/cobra@v1.8.0"
+    }
+   ],
+   "versionInfo": "v1.8.0"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-2",
+   "name": "openssl",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:deb/debian/openssl@3.0.11-1~deb12u2?arch=arm64&distro=debian-12"
+    }
+   ],
+   "versionInfo": "3.0.11-1~deb12u2"
+  }
+ ],
+ "relationships": [
+  {
+   "spdxElementId": "SPDXRef-DOCUMENT",
+   "relationshipType": "DESCRIBES",
+   "relatedSpdxElement": "SPDXRef-Image"
+  },
+  {
+   "spdxElementId": "SPDXRef-Image",
+   "relationshipType": "DEPENDS_ON",
+   "relatedSpdxElement": "SPDXRef-Package-0"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-0",
+   "relationshipType": "DEPENDS_ON",
+   "relatedSpdxElement": "SPDXRef-Package-1"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-1",
+   "relationshipType": "DEPENDS_ON",
+   "relatedSpdxElement": "SPDXRef-Package-2"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+services:
+  checkout:
+    image: registry.example/checkout@sha256:82e5924f11835c2830a92a49b9f68a30e6d261b3db1d09cb8f7afc6342cc83a4
+  catalog:
+    image: registry.example/catalog@sha256:04221c6b76b4314c7a6264ad485daf7a7c80676ee51fb0e639d5e7bdbdd20d99
+  frontend:
+    image: registry.example/frontend@sha256:e4d8b3da034295f842a24de475de1b5ebf140548b36b0e2deb64e78924f9f7e6
+  gateway:
+    image: registry.example/gateway@sha256:a11638c39d09b9fb4d1a7e61d9105ecc3d50552a6e84fce6be088e08c8ad9b4b
+  cache:
+    image: redis:7-alpine   # tag only -> UNKNOWN

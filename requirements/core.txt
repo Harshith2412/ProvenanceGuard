@@ -1,0 +1,4 @@
+# Versions used to build and test in the development sandbox: packaging 26.x, cryptography 50.x, PyYAML 6.0.x
+packaging==24.2
+cryptography==44.0.0
+PyYAML==6.0.2

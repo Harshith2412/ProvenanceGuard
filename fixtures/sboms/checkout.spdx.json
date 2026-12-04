@@ -1,0 +1,64 @@
+{
+ "spdxVersion": "SPDX-2.3",
+ "dataLicense": "CC0-1.0",
+ "SPDXID": "SPDXRef-DOCUMENT",
+ "name": "checkout",
+ "documentNamespace": "https://provenanceguard.example/spdx/82e5924f11835c28-2026-11-01T00:00:00Z",
+ "creationInfo": {
+  "created": "2026-11-01T00:00:00Z",
+  "creators": [
+   "Tool: provenanceguard-fixturegen-1.0 (SIMULATED)"
+  ]
+ },
+ "packages": [
+  {
+   "SPDXID": "SPDXRef-Image",
+   "name": "checkout",
+   "versionInfo": "sha256:82e5924f11835c2830a92a49b9f68a30e6d261b3db1d09cb8f7afc6342cc83a4",
+   "downloadLocation": "NOASSERTION"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-0",
+   "name": "log4j-core",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:maven/org.apache.logging.log4j/log4j-core@2.14.1"
+    }
+   ],
+   "versionInfo": "2.14.1"
+  },
+  {
+   "SPDXID": "SPDXRef-Package-1",
+   "name": "slf4j-api",
+   "downloadLocation": "NOASSERTION",
+   "externalRefs": [
+    {
+     "referenceCategory": "PACKAGE-MANAGER",
+     "referenceType": "purl",
+     "referenceLocator": "pkg:maven/org.slf4j/slf4j-api@2.0.9"
+    }
+   ],
+   "versionInfo": "2.0.9"
+  }
+ ],
+ "relationships": [
+  {
+   "spdxElementId": "SPDXRef-DOCUMENT",
+   "relationshipType": "DESCRIBES",
+   "relatedSpdxElement": "SPDXRef-Image"
+  },
+  {
+   "spdxElementId": "SPDXRef-Image",
+   "relationshipType": "DEPENDS_ON",
+   "relatedSpdxElement": "SPDXRef-Package-0"
+  },
+  {
+   "spdxElementId": "SPDXRef-Package-0",
+   "relationshipType": "DEPENDS_ON",
+   "relatedSpdxElement": "SPDXRef-Package-1"
+  }
+ ]
+}

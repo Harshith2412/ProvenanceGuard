@@ -1,0 +1,33 @@
+{
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Debian:12",
+        "name": "openssl"
+      },
+      "ranges": [
+        {
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.0.13-1~deb12u1"
+            }
+          ],
+          "type": "ECOSYSTEM"
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    "PGCVE-0001"
+  ],
+  "database_specific": {
+    "fixture_note": "SYNTHETIC record created for ProvenanceGuard tests. Not a real advisory.",
+    "severity": "HIGH"
+  },
+  "id": "PGFIX-0001",
+  "modified": "2026-01-01T00:00:00Z",
+  "summary": "Synthetic Debian 12 openssl advisory used to exercise dpkg version ordering and distro scoping"
+}

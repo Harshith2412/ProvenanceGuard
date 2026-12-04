@@ -1,0 +1,50 @@
+# NOT executed from the build sandbox. Pin third-party actions to commit SHAs before relying on this in production.
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements/core.txt -r requirements/api.txt -r requirements/dev.txt
+      - name: Lint
+        run: ruff check provenanceguard evaluation tests tools
+      - name: Type check
+        run: mypy provenanceguard
+      - name: Unit, integration, e2e and fault-injection tests with coverage
+        run: |
+          mkdir -p results
+          pytest -q --junitxml=results/junit.xml --cov=provenanceguard --cov-report=xml:results/coverage.xml --cov-report=term
+      - name: Backtest and benchmarks
+        run: |
+          python evaluation/backtest.py results
+          python evaluation/benchmark.py results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: test-and-benchmark-results, path: results/}
+
+  image:
+    runs-on: ubuntu-24.04
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - name: Build multi-arch image
+        uses: docker/build-push-action@v6
+        with: {platforms: "linux/amd64,linux/arm64", push: false, tags: "provenanceguard:ci"}
+      - name: Build local amd64 image for scanning
+        uses: docker/build-push-action@v6
+        with: {platforms: linux/amd64, load: true, push: false, tags: "provenanceguard:scan"}
+      - name: Generate SBOM (Syft)
+        uses: anchore/sbom-action@v0
+        with: {image: "provenanceguard:scan", format: spdx-json, output-file: provenanceguard.spdx.json}
+      - name: Dependency scan (Grype)
+        uses: anchore/scan-action@v6
+        with: {image: "provenanceguard:scan", fail-build: false, severity-cutoff: high}
+      - uses: actions/upload-artifact@v4
+        with: {name: sbom, path: provenanceguard.spdx.json}

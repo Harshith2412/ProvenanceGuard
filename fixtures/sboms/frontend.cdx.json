@@ -1,0 +1,53 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "serialNumber": "urn:uuid:9068b3c7-8b89-4437-b51f-8f843c77b125",
+ "metadata": {
+  "timestamp": "2026-11-01T00:00:00Z",
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "provenanceguard-fixturegen-1.0 (SIMULATED)"
+    }
+   ]
+  },
+  "component": {
+   "type": "container",
+   "bom-ref": "root",
+   "name": "frontend",
+   "version": "sha256:e4d8b3da034295f842a24de475de1b5ebf140548b36b0e2deb64e78924f9f7e6"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "c0",
+   "name": "lodash",
+   "version": "4.17.20",
+   "purl": "pkg:npm/lodash@4.17.20"
+  },
+  {
+   "type": "library",
+   "bom-ref": "c1",
+   "name": "express",
+   "version": "4.18.2",
+   "purl": "pkg:npm/express@4.18.2"
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "root",
+   "dependsOn": [
+    "c0"
+   ]
+  },
+  {
+   "ref": "c0",
+   "dependsOn": [
+    "c1"
+   ]
+  }
+ ]
+}

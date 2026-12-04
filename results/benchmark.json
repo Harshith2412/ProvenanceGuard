@@ -1,0 +1,276 @@
+{
+  "generated_at": "2026-12-04T02:21:29.747686+00:00",
+  "config": {
+    "seed": 42,
+    "sbom_sizes": [
+      50,
+      500,
+      2000
+    ],
+    "repeats": 5,
+    "deployments": 1000,
+    "components_per_image": 120,
+    "queue_jobs": 300,
+    "queue_workers": [
+      1,
+      4
+    ],
+    "query_repeats": 20
+  },
+  "platform": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "cpu_count": 1,
+    "backend": "sqlite (WAL)"
+  },
+  "note": "Synthetic, seeded workloads. Thread-based workers share one SQLite file; SQLite serializes writers, so multi-worker numbers measure contention, not horizontal scale.",
+  "ingestion": {
+    "spdx_50_components": {
+      "n": 5,
+      "mean_ms": 2.166,
+      "p50_ms": 1.883,
+      "p95_ms": 2.916,
+      "max_ms": 3.108,
+      "raw_s": [
+        0.002147,
+        0.001883,
+        0.001832,
+        0.003108,
+        0.00186
+      ]
+    },
+    "cyclonedx_50_components": {
+      "n": 5,
+      "mean_ms": 1.76,
+      "p50_ms": 1.812,
+      "p95_ms": 1.866,
+      "max_ms": 1.871,
+      "raw_s": [
+        0.001871,
+        0.001812,
+        0.001584,
+        0.001842,
+        0.001689
+      ]
+    },
+    "spdx_500_components": {
+      "n": 5,
+      "mean_ms": 16.918,
+      "p50_ms": 17.082,
+      "p95_ms": 24.251,
+      "max_ms": 25.972,
+      "raw_s": [
+        0.011796,
+        0.025972,
+        0.017082,
+        0.01737,
+        0.012371
+      ]
+    },
+    "cyclonedx_500_components": {
+      "n": 5,
+      "mean_ms": 10.347,
+      "p50_ms": 10.389,
+      "p95_ms": 10.493,
+      "max_ms": 10.503,
+      "raw_s": [
+        0.010454,
+        0.010049,
+        0.010389,
+        0.010503,
+        0.010341
+      ]
+    },
+    "spdx_2000_components": {
+      "n": 5,
+      "mean_ms": 49.997,
+      "p50_ms": 46.643,
+      "p95_ms": 57.6,
+      "max_ms": 58.798,
+      "raw_s": [
+        0.052806,
+        0.045108,
+        0.058798,
+        0.046632,
+        0.046643
+      ]
+    },
+    "cyclonedx_2000_components": {
+      "n": 5,
+      "mean_ms": 47.286,
+      "p50_ms": 46.551,
+      "p95_ms": 59.428,
+      "max_ms": 62.416,
+      "raw_s": [
+        0.038844,
+        0.046551,
+        0.04114,
+        0.047479,
+        0.062416
+      ]
+    }
+  },
+  "estate_build": {
+    "deployments": 1000,
+    "components_per_image": 121,
+    "seconds": 7.186,
+    "sboms_per_second": 139.2
+  },
+  "queries": {
+    "exposure_all_deployments_CVE-2021-44228": {
+      "n": 5,
+      "mean_ms": 244.804,
+      "p50_ms": 245.615,
+      "p95_ms": 273.888,
+      "max_ms": 280.239,
+      "raw_s": [
+        0.280239,
+        0.245615,
+        0.224416,
+        0.248487,
+        0.225262
+      ],
+      "deployments": 1000,
+      "states": {
+        "AFFECTED": 167,
+        "NOT_AFFECTED": 833,
+        "UNKNOWN": 0
+      }
+    },
+    "exposure_all_deployments_CVE-2023-32681": {
+      "n": 5,
+      "mean_ms": 219.044,
+      "p50_ms": 213.19,
+      "p95_ms": 240.649,
+      "max_ms": 247.491,
+      "raw_s": [
+        0.212746,
+        0.208511,
+        0.21319,
+        0.213282,
+        0.247491
+      ],
+      "deployments": 1000,
+      "states": {
+        "AFFECTED": 166,
+        "NOT_AFFECTED": 834,
+        "UNKNOWN": 0
+      }
+    },
+    "exposure_single_deployment": {
+      "n": 20,
+      "mean_ms": 0.359,
+      "p50_ms": 0.325,
+      "p95_ms": 0.497,
+      "max_ms": 0.911,
+      "raw_s": [
+        0.000911,
+        0.000475,
+        0.000359,
+        0.000337,
+        0.000348,
+        0.000317,
+        0.000309,
+        0.000346,
+        0.000328,
+        0.000308,
+        0.000324,
+        0.000356,
+        0.000327,
+        0.00033,
+        0.000299,
+        0.000292,
+        0.0003,
+        0.000321,
+        0.000298,
+        0.000296
+      ]
+    },
+    "graph_sync": {
+      "seconds": 6.6048,
+      "nodes": 231700,
+      "edges": 354010
+    },
+    "graph_package_to_deployments": {
+      "n": 20,
+      "mean_ms": 27.166,
+      "p50_ms": 27.074,
+      "p95_ms": 30.435,
+      "max_ms": 37.694,
+      "raw_s": [
+        0.029442,
+        0.028185,
+        0.027632,
+        0.026324,
+        0.025584,
+        0.030053,
+        0.027392,
+        0.027214,
+        0.026859,
+        0.037694,
+        0.024396,
+        0.023926,
+        0.023634,
+        0.023623,
+        0.024002,
+        0.028968,
+        0.026933,
+        0.027256,
+        0.029782,
+        0.024418
+      ],
+      "result_size": 334
+    },
+    "graph_deployment_lineage": {
+      "n": 20,
+      "mean_ms": 4.964,
+      "p50_ms": 4.571,
+      "p95_ms": 6.48,
+      "max_ms": 6.6,
+      "raw_s": [
+        0.005657,
+        0.004454,
+        0.004593,
+        0.004549,
+        0.004744,
+        0.004301,
+        0.004271,
+        0.004429,
+        0.004337,
+        0.004341,
+        0.004511,
+        0.005309,
+        0.004798,
+        0.004304,
+        0.005222,
+        0.005801,
+        0.006195,
+        0.006473,
+        0.0066,
+        0.004395
+      ],
+      "result_size": 5
+    }
+  },
+  "advisory_to_exposure": {
+    "seconds": 0.2057,
+    "canonical_id": "PGBENCH-0001",
+    "deployments_evaluated": 1000,
+    "affected": 167
+  },
+  "queue_throughput": {
+    "workers_1": {
+      "jobs": 300,
+      "succeeded": 300,
+      "seconds": 0.6119,
+      "jobs_per_second": 490.3
+    },
+    "workers_4": {
+      "jobs": 300,
+      "succeeded": 300,
+      "seconds": 0.6393,
+      "jobs_per_second": 469.3
+    }
+  }
+}

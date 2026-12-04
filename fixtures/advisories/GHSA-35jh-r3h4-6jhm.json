@@ -1,0 +1,39 @@
+{
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "lodash"
+      },
+      "ranges": [
+        {
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.17.21"
+            }
+          ],
+          "type": "SEMVER"
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    "CVE-2021-23337"
+  ],
+  "database_specific": {
+    "fixture_note": "Transcribed from the public OSV/GHSA record for test purposes; ranges may be simplified. Run scripts/fetch_osv_fixtures.sh to compare with the live record.",
+    "severity": "HIGH"
+  },
+  "id": "GHSA-35jh-r3h4-6jhm",
+  "modified": "2024-01-01T00:00:00Z",
+  "severity": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "summary": "Command injection in lodash template"
+}

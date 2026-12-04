@@ -1,0 +1,39 @@
+{
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Maven",
+        "name": "org.apache.logging.log4j:log4j-core"
+      },
+      "ranges": [
+        {
+          "events": [
+            {
+              "introduced": "2.0-beta9"
+            },
+            {
+              "fixed": "2.15.0"
+            }
+          ],
+          "type": "ECOSYSTEM"
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    "CVE-2021-44228"
+  ],
+  "database_specific": {
+    "fixture_note": "Transcribed from the public OSV/GHSA record for test purposes; ranges may be simplified. Run scripts/fetch_osv_fixtures.sh to compare with the live record. The live record has additional backport ranges not represented here.",
+    "severity": "CRITICAL"
+  },
+  "id": "GHSA-jfh8-c2jp-5v3q",
+  "modified": "2024-01-01T00:00:00Z",
+  "severity": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "type": "CVSS_V3"
+    }
+  ],
+  "summary": "Remote code injection in Log4j (Log4Shell)"
+}

@@ -1,0 +1,58 @@
+{
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "urllib3"
+      },
+      "ranges": [
+        {
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.26.17"
+            }
+          ],
+          "type": "ECOSYSTEM"
+        }
+      ]
+    },
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "urllib3"
+      },
+      "ranges": [
+        {
+          "events": [
+            {
+              "introduced": "2.0.0"
+            },
+            {
+              "fixed": "2.0.6"
+            }
+          ],
+          "type": "ECOSYSTEM"
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    "CVE-2023-43804"
+  ],
+  "database_specific": {
+    "fixture_note": "Transcribed from the public OSV/GHSA record for test purposes; ranges may be simplified. Run scripts/fetch_osv_fixtures.sh to compare with the live record.",
+    "severity": "HIGH"
+  },
+  "id": "GHSA-v845-jxx5-vc9f",
+  "modified": "2024-01-01T00:00:00Z",
+  "severity": [
+    {
+      "score": "CVSS:3.1/AV:N/AC:H/PR:H/UI:R/S:U/C:H/I:H/A:N",
+      "type": "CVSS_V3"
+    }
+  ],
+  "summary": "urllib3 does not remove the Cookie header during cross-origin redirects"
+}

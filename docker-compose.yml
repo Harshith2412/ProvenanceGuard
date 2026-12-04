@@ -1,0 +1,37 @@
+# Local deployment. NOT executed in the build sandbox (no Docker there); see docs/LIMITATIONS.md.
+# Before first run: cp .env.example .env and set PG_API_KEYS / PG_QUEUE_KEY.
+services:
+  postgres:
+    image: postgres:16-alpine          # multi-arch, runs natively on Apple Silicon
+    environment:
+      POSTGRES_USER: pg
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-pg-local-only}
+      POSTGRES_DB: provenanceguard
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pg -d provenanceguard"]
+      interval: 5s
+      retries: 20
+    volumes: [pgdata:/var/lib/postgresql/data]
+  api:
+    build: .
+    env_file: .env
+    environment:
+      PG_DATABASE_URL: postgresql://pg:${POSTGRES_PASSWORD:-pg-local-only}@postgres:5432/provenanceguard
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: {postgres: {condition: service_healthy}}
+  worker:
+    build: .
+    command: ["python", "-m", "provenanceguard", "worker"]
+    env_file: .env
+    environment:
+      PG_DATABASE_URL: postgresql://pg:${POSTGRES_PASSWORD:-pg-local-only}@postgres:5432/provenanceguard
+    depends_on: {postgres: {condition: service_healthy}}
+    deploy: {replicas: 2}
+  # Optional graph mirror: python -m provenanceguard graph-export graph.cypher, then load into Neo4j.
+  neo4j:
+    profiles: ["graph"]
+    image: neo4j:5-community
+    environment: {NEO4J_AUTH: "neo4j/${NEO4J_PASSWORD:-change-me-locally}"}
+    ports: ["127.0.0.1:7474:7474", "127.0.0.1:7687:7687"]
+volumes:
+  pgdata:

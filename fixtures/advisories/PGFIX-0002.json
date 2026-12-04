@@ -1,0 +1,34 @@
+{
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "flask"
+      },
+      "ranges": [
+        {
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "9.0.0"
+            }
+          ],
+          "type": "ECOSYSTEM"
+        }
+      ]
+    }
+  ],
+  "aliases": [
+    "PGCVE-0002"
+  ],
+  "database_specific": {
+    "fixture_note": "SYNTHETIC record created for ProvenanceGuard tests. Not a real advisory.",
+    "severity": "CRITICAL"
+  },
+  "id": "PGFIX-0002",
+  "modified": "2026-02-01T00:00:00Z",
+  "summary": "Synthetic advisory that was withdrawn after publication (false report)",
+  "withdrawn": "2026-02-01T00:00:00Z"
+}

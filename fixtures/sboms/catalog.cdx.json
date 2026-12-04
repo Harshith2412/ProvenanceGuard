@@ -1,0 +1,79 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "serialNumber": "urn:uuid:8adf03e2-7911-4305-83eb-8a7cc3c3a8d6",
+ "metadata": {
+  "timestamp": "2026-11-01T00:00:00Z",
+  "tools": {
+   "components": [
+    {
+     "type": "application",
+     "name": "provenanceguard-fixturegen-1.0 (SIMULATED)"
+    }
+   ]
+  },
+  "component": {
+   "type": "container",
+   "bom-ref": "root",
+   "name": "catalog",
+   "version": "sha256:04221c6b76b4314c7a6264ad485daf7a7c80676ee51fb0e639d5e7bdbdd20d99"
+  }
+ },
+ "components": [
+  {
+   "type": "library",
+   "bom-ref": "c0",
+   "name": "flask",
+   "version": "3.0.0",
+   "purl": "pkg:pypi/flask@3.0.0"
+  },
+  {
+   "type": "library",
+   "bom-ref": "c1",
+   "name": "werkzeug",
+   "version": "3.0.1",
+   "purl": "pkg:pypi/werkzeug@3.0.1"
+  },
+  {
+   "type": "library",
+   "bom-ref": "c2",
+   "name": "jinja2",
+   "version": "3.1.2",
+   "purl": "pkg:pypi/jinja2@3.1.2"
+  },
+  {
+   "type": "library",
+   "bom-ref": "c3",
+   "name": "requests",
+   "version": "2.31.0",
+   "purl": "pkg:pypi/requests@2.31.0"
+  }
+ ],
+ "dependencies": [
+  {
+   "ref": "root",
+   "dependsOn": [
+    "c0"
+   ]
+  },
+  {
+   "ref": "c0",
+   "dependsOn": [
+    "c1"
+   ]
+  },
+  {
+   "ref": "c1",
+   "dependsOn": [
+    "c2"
+   ]
+  },
+  {
+   "ref": "c2",
+   "dependsOn": [
+    "c3"
+   ]
+  }
+ ]
+}
